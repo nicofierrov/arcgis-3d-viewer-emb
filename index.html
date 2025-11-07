@@ -1,77 +1,16 @@
-<!-- Declaración del tipo de documento HTML5 -->
 <!DOCTYPE html>
-<!-- Inicio del documento HTML con especificación del idioma -->
 <html lang="en">
 <head>
-    <!-- Define la codificación de caracteres del documento -->
     <meta charset="UTF-8">
-    <!-- Configura la vista para dispositivos móviles, haciendo el contenido responsive -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Título que aparecerá en la pestaña del navegador -->
-    <title>Embed ArcGIS in Squarespace</title>
-    <!-- Inicio de la sección de estilos CSS -->
-    <style>
-        /* Definición del contenedor principal que albergará el iframe */
-        .iframe-container {
-            /* Establece el contenedor como referencia para posicionamiento absoluto */
-            position: relative;
-            /* Hace que el contenedor ocupe todo el ancho disponible */
-            width: 100%;
-            /* Usa padding-bottom en lugar de height para mantener proporción */
-            padding-bottom: 56.25%; /* Esto crea una proporción 16:9 (9/16 = 0.5625) */
-            /* Altura inicial en 0 para que el padding controle el tamaño */
-            height: 0;
-            /* Evita que el contenido se desborde del contenedor */
-            overflow: hidden;
-        }
-        
-        /* Estilos específicos para el iframe dentro del contenedor */
-        .iframe-container iframe {
-            /* Posiciona el iframe de forma absoluta dentro del contenedor */
-            position: absolute;
-            /* Coloca el iframe en la esquina superior izquierda del contenedor */
-            top: 0;
-            left: 0;
-            /* Hace que el iframe ocupe todo el espacio del contenedor */
-            width: 100%;
-            height: 100%;
-            /* Elimina el borde del iframe */
-            border: none;
-        }
-    </style>
+    <title>ArcGIS 3D Viewer - Professional Map Visualization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="/src/main.css" rel="stylesheet">
+    <script type="module" src="/src/main.tsx"></script>
 </head>
 <body>
-    <!-- Contenedor principal que mantendrá las proporciones del iframe -->
-    <div class="iframe-container">
-        <!-- 
-            iframe que carga el visor 3D de ArcGIS
-            El src contiene la URL del mapa que queremos mostrar
-        -->
-        <iframe src="https://cplus.maps.arcgis.com/apps/instant/3dviewer/index.html?appid=24440d3c6e394668a7ff38538b0f8591"></iframe>
-    </div>
-
-    <!-- Script de JavaScript para ajuste dinámico de altura -->
-    <script>
-        // Función que intenta ajustar la altura del iframe al contenido
-        function ajustarAltura() {
-            // Selecciona el iframe dentro del contenedor
-            const iframe = document.querySelector('.iframe-container iframe');
-            
-            // Intenta ajustar la altura basándose en el contenido
-            try {
-                // Obtiene la altura del contenido del iframe
-                const altura = iframe.contentWindow.document.documentElement.scrollHeight;
-                // Aplica la altura obtenida al iframe
-                iframe.style.height = altura + 'px';
-            } catch(e) {
-                // Si hay un error (común con contenido de otros dominios)
-                // Mantiene la proporción por defecto y registra el evento
-                console.log('Usando altura proporcional por defecto');
-            }
-        }
-
-        // Agrega un evento que ejecuta ajustarAltura cuando el iframe termina de cargar
-        document.querySelector('iframe').onload = ajustarAltura;
-    </script>
+    <div id="root"></div>
 </body>
 </html>
