@@ -96,7 +96,6 @@ function App() {
       <div className="min-h-screen bg-background flex flex-col">
         <header className="bg-primary text-primary-foreground px-6 py-4 shadow-lg">
           <h1 className="text-3xl font-bold tracking-tight">ArcGIS 3D Viewer</h1>
-          <p className="text-sm opacity-90 mt-1">Professional Geospatial Visualization</p>
         </header>
 
         <main className="flex-1 relative">
