@@ -145,7 +145,7 @@ function App() {
             )}
           </div>
 
-          <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50">
+          <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50 font-thin text-sm">
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
@@ -276,7 +276,7 @@ function App() {
         </main>
       </div>
     </TooltipProvider>
-  )
+  );
 }
 
 export default App
